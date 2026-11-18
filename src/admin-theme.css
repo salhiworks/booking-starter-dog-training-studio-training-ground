@@ -1,0 +1,8 @@
+/*
+ * The packaged dashboard keeps its own design. The site brands it with one
+ * thing — its accent, per appearance (INTEGRATION.md §10). Training Ground's signal
+ * colour is a bright orange carrying ink text, in both appearances. Owner monogram,
+ * primary buttons, Confirm, focus rings, selection and the schedule's "now" line follow it.
+ */
+:root .pbe-admin[data-mode='light'] { --pbe-accent: #ff6b2c; --pbe-accent-text: #15140f; } /* ink on signal orange ≈6.6:1 */
+:root .pbe-admin[data-mode='dark']  { --pbe-accent: #ff7f45; --pbe-accent-text: #15140f; } /* a touch lighter on the dark dashboard; ink ≈7.4:1 */

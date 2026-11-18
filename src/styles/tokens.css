@@ -1,0 +1,326 @@
+/*
+ * Clear Cue Dog Training — design tokens (Training Ground).
+ * The ONLY file with raw colours, fonts, sizes and spacing.
+ *
+ * The idea: a private trainer's training ground on a bright afternoon — a dry, golden field path, a white
+ * fence, a long lead, orange training cones, a black T-shirt. Three fields carry the page: FIELD PAPER
+ * (warm off-white, the reading pages), STRAW (a quiet warm panel) and SPRUCE (a deep green band: the cue
+ * words, the method, the footer). One accent, owner-editable — SIGNAL ORANGE, the colour of a cone and a
+ * long line — is a BRIGHT colour that carries ink text: every main button, the chosen answer, the cones
+ * that mark each section. Emphasised words are grass green on paper and signal orange on spruce.
+ *
+ * Type: Big Shoulders Display (condensed, upright, signage-like — the cue words, set in capitals) for
+ * display; Plus Jakarta Sans for reading, labels and every figure.
+ *
+ * Token names are shared with the other Niche Pack starters (so booking.css reads the same
+ * everywhere); the comments say what each one is here.
+ */
+:root {
+  /* ── Colour ─────────────────────────────────────────────── */
+  --paper: #f5f1e8;          /* field paper — the reading pages */
+  --paper-2: #ece6d8;        /* straw: quiet panels */
+  --raised: #fffdf8;         /* inputs, the booking sheet */
+  --oat: #ece6d8;            /* the booking summary */
+  --oat-deep: #dfd7c5;       /* frames while loading, skeletons */
+  --sage-100: #f1ecdf;       /* quiet highlights */
+  --sage-200: #e6eedf;       /* tags, done steps */
+  --rule: #d6cdb9;           /* hairlines (decorative) */
+  --line-input: #6a6457;     /* input and icon-button borders (≥ 3:1 on paper and white) */
+  --line-soft: #aaa293;      /* borders of choice buttons named by their own text */
+  --mark: #2a7a43;           /* the "open" dot (≥ 3:1) */
+  --ink: #15140f;            /* ink — 16.8:1 on paper */
+  --ink-soft: #2c2a24;       /* reading text — 13:1 */
+  --muted: #5b564b;          /* secondary text — 6.6:1 on paper, 5.8:1 on straw */
+  --clay: #b0281c;           /* errors only (with words, never colour alone) */
+  --honey-wash: #f5f1e8;
+  --scrim: rgb(21 20 15 / 0.1);
+  --veil: rgb(16 22 18 / 0.62); /* the page behind the booking sheet */
+  --clay-wash: color-mix(in oklab, var(--clay) 6%, var(--raised));
+  --mark-halo: color-mix(in oklab, var(--mark) 22%, transparent);
+
+  /* Grass: emphasised words on paper and straw (fixed) — 5.6:1 on paper. */
+  --grass: #2a6b41;
+
+  /* Spruce: the deep band (fixed) — cue words, the method, the footer, the booking sheet's header. */
+  --spruce: #163222;
+  --spruce-2: #1d3f2c;
+  --spruce-3: #28513a;
+  --on-spruce: #f5f1e8;      /* 13.9:1 */
+  --on-spruce-soft: #cfd8cd; /* 10.4:1 */
+  --on-spruce-faint: #a9b8aa; /* 7.2:1 */
+  --spruce-line: rgb(245 241 232 / 0.18);
+  --chalk-line: rgb(245 241 232 / 0.32); /* painted field lines (decorative) */
+
+  /* Kept for the shared booking styles. */
+  --skin: var(--paper-2);
+  --skin-2: var(--oat-deep);
+  --on-skin: var(--ink);
+  --on-skin-soft: var(--muted);
+  --skin-line: rgb(21 20 15 / 0.14);
+  --birch: var(--paper-2);
+  --birch-deep: var(--oat-deep);
+  --on-birch: var(--ink);
+  --on-birch-soft: var(--muted);
+  --lime: var(--paper-2);
+  --night: var(--spruce);
+  --night-2: var(--spruce-2);
+  --on-night: var(--on-spruce);
+  --on-night-soft: var(--on-spruce-soft);
+  --on-night-faint: var(--on-spruce-faint);
+  --night-line: var(--spruce-line);
+  --field: var(--spruce);
+  --on-field: var(--on-spruce);
+  --tracing: rgb(245 241 232 / 0.86);
+  --tracing-solid: #f5f1e8;
+  --tracing-edge: rgb(21 20 15 / 0.08);
+  --tracing-blur: 12px;
+
+  /* The booking sheet's header and the shared dark pieces: spruce (booking.css reads "forest"). */
+  --forest: var(--spruce);
+  --forest-2: var(--spruce-2);
+  --forest-3: var(--spruce-3);
+  --on-forest: var(--on-spruce);
+  --on-forest-soft: var(--on-spruce-soft);
+  --on-forest-faint: var(--on-spruce-faint);
+  --forest-line: rgb(245 241 232 / 0.22);
+  --forest-line-strong: rgb(245 241 232 / 0.55);
+  --light: #ffffff;
+
+  /* Owner-editable (brand.accent) — set on <html> at run time: signal orange.
+     A BRIGHT colour that carries ink text (the editor checks any new colour at 4.5:1 against ink):
+     main buttons, the chosen answer and session, the cones, selected times and days. Never small text
+     on paper (it is a fill); on spruce it may colour large display words. */
+  --accent: #ff6b2c;         /* signal orange — ink on it 6.6:1; as display text on spruce 5.4:1 */
+  --accent-strong: color-mix(in oklab, var(--accent) 88%, #000);
+  --accent-deep: color-mix(in oklab, var(--accent) 55%, #000);
+  --accent-tint: color-mix(in oklab, var(--accent) 16%, var(--raised));
+  --accent-wash: color-mix(in oklab, var(--accent) 8%, var(--raised));
+  --on-accent: var(--ink);
+  --on-accent-soft: var(--ink-soft);
+  --accent-text: var(--grass);      /* links and accent-coloured text on paper: grass, never orange */
+  --accent-edge: var(--ink);
+  --accent-line: var(--ink);
+  --focus: var(--ink);
+  --accent-glow: var(--accent);
+
+  /* Buttons: signal orange with ink text; ink on hover. */
+  --button: var(--accent);
+  --button-hover: var(--ink);
+  --on-button: var(--ink);
+  --on-button-hover: var(--paper);
+
+  /* Kept for the shared booking styles (the scaffold's ornament tokens). */
+  --sight-color: var(--ink);
+  --sight-w: 2.75rem;
+  --sight-tick: 0.5625rem;
+  --sight-rule: 1px;
+  --staff-height: 2px;
+  --staff: linear-gradient(90deg, var(--accent) 0 100%);
+  --staff-on-dark: var(--staff);
+  --ticks-on-dark: var(--staff);
+  --tick-tall: var(--staff-height);
+  --marker-bar: 0.375rem;
+
+  /* ── Type ───────────────────────────────────────────────── */
+  --font-display: 'Big Shoulders Display Variable', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --font-text: 'Plus Jakarta Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans-display: var(--font-text);
+  /* The page's small labels. The booking sheet's figures (times, codes, prices) read --font-mono and
+     get the reading face. */
+  --font-label: var(--font-text);
+  --font-mono: var(--font-text);
+
+  --text-micro: 0.75rem;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: clamp(1rem, 0.97rem + 0.14vw, 1.0938rem);
+  --text-lg: clamp(1.0938rem, 1rem + 0.4vw, 1.375rem);
+  --text-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+  --text-2xl: clamp(1.875rem, 1.4rem + 2vw, 3.25rem);
+  --text-3xl: clamp(2.75rem, 1.6rem + 4.4vw, 6.25rem);    /* section titles (condensed capitals) */
+  /* The first screen: by width AND by height, so two lines always leave room for the action. */
+  --text-hero: clamp(3rem, min(8.4vw, 11.6svh), 12rem);
+  --text-mega: clamp(5rem, 24vw, 30rem);                  /* the footer name mark */
+  --text-numeral: clamp(2.5rem, 2rem + 2vw, 3.75rem);
+  --text-code: clamp(2rem, 1.7rem + 1.2vw, 2.5rem);
+  --text-step: clamp(1.75rem, 1.5rem + 1vw, 2.375rem);
+  --text-sheet: clamp(1.5rem, 1.35rem + 0.6vw, 1.875rem);
+  --text-service: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --text-figure: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+  --text-price: clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);
+  --text-fact: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --text-wordmark: 1.875rem;
+  --text-card: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --text-label: 0.75rem;
+
+  --leading-display: 0.86;
+  --leading-heading: 0.92;
+  --leading-body: 1.6;
+  --leading-tight: 1.2;
+
+  --tracking-display: 0.005em;
+  --tracking-eyebrow: 0.06em;
+  --tracking-button: 0.005em;
+  --tracking-code: 0.42em;
+  --tracking-tag: 0.06em;
+  --tracking-wordmark: 0.02em;
+  --tracking-mono: 0.01em;
+  --tracking-label: 0.06em;
+
+  --weight-text: 400;
+  --weight-strong: 700;
+  --weight-medium: 560;
+  --weight-display: 800;     /* Big Shoulders: heavy, condensed capitals */
+  --weight-light: 400;
+  --weight-sans-display: 600;
+  --weight-squeeze: 500;
+  --weight-load-from: 500;
+  --weight-mark: 850;        /* the name mark */
+
+  --stretch-display: 100%;
+  --stretch-squeeze: 100%;
+  --stretch-start: 100%;
+  --stretch-label: 100%;
+  --stretch-text: 100%;
+
+  --heading-font: var(--font-display);
+  --heading-weight: var(--weight-display);
+  --heading-stretch: 100%;
+  --heading-tracking: 0.01em;
+  --heading-light-weight: var(--weight-display);
+
+  --measure: 62ch;
+  --measure-lede: 42ch;
+  --measure-title: 16ch;
+
+  /* The line: its weight on the page, in drawings, and how fast it is drawn. */
+  --line-w: 1.5px;
+  --line-w-fine: 1.15px;
+  --line-w-bold: 2px;
+
+  /* ── Space ──────────────────────────────────────────────── */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8.5rem;
+
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  /* Vertical rhythm: three section paddings and one heading gap. */
+  --section-pad: clamp(4.5rem, 2rem + 5vw, 8.5rem);
+  --section-pad-feature: clamp(4rem, 2rem + 4.4vw, 7.5rem);
+  --section-pad-compact: clamp(3.5rem, 1.75rem + 3.4vw, 6rem);
+  --head-gap: clamp(2.25rem, 1.25rem + 2.8vw, 4.5rem);
+  --desk-pad: clamp(var(--space-5), 4vw, var(--space-8));
+  /* One centred shell for every section, header and band: words and photographs never drift to the
+     screen's edges on wide monitors — only the rails run edge to edge. */
+  --page-max: 104rem;
+  --header-height: 4.25rem;
+  --header-bar: 4.25rem;
+  --sheet-width: 60rem;
+
+  /* ── Sizes ──────────────────────────────────────────────── */
+  --tap: 2.75rem;
+  --control: 3.25rem;
+  --input: 3rem;
+  --chip: 2.75rem;
+  --day-cell: 2.75rem;
+  --day-card-w: 4rem;
+  --day-card-h: 5.25rem;
+  --dot: 0.3125rem;
+  --drop: 0.75rem;
+  --edge: 3px;
+  --hairline: 1px;
+  --rule-strong: 2px;
+  --focus-width: 2px;
+  --focus-offset: 3px;
+  --logo-height: 1.875rem;
+  --logo-max: 11rem;
+  --summary-width: 17rem;
+  --time-min: 6rem;
+  --label-col: 7rem;
+  --form-max: 34rem;
+  --code-width: 15rem;
+  --code-height: 4rem;
+  --sticky-offset: 6rem;
+  --status-dot: 0.5rem;
+  --skeleton-block: 20rem;
+  --skeleton-times: 9rem;
+
+  --label-col-wide: clamp(7.5rem, 3rem + 7vw, 13rem);
+  --cone: 1.125rem;          /* a cone marker */
+  --cue-band: clamp(3.25rem, 1.8rem + 4.6vw, 7rem); /* the cue-word band's letters */
+  /* The band's whole height, so the first screen leaves room for it below the photo on desktop. */
+  --cue-row: calc(var(--cue-band) * 0.82 + 2 * clamp(0.85rem, 0.5rem + 1vw, 1.5rem));
+
+  /* ── Shape ──────────────────────────────────────────────── */
+  /* Photographs with a small rounded corner, like prints on a clipboard; buttons as pills. */
+  --radius-0: 0;
+  --radius-1: 1px;
+  --radius-2: 2px;
+  --radius-card: 0.75rem;
+  --radius-photo: 0.75rem;
+  --radius-photo-soft: 0.5rem;
+  --radius-button: 999px;
+  --radius-nail: 50%;
+  --radius-pill: 999px;
+  --shadow-soft: 0 -0.5rem 1.5rem var(--scrim);
+  --shadow-top: 0 0.5rem 1.5rem var(--scrim);
+  --shadow-print: 0 1.75rem 3rem -1.75rem rgb(20 20 20 / 0.35);
+  --shadow-sheet-paper: 0 1.25rem 2.5rem -1.25rem rgb(20 20 20 / 0.28), 0 0 0 1px var(--tracing-edge);
+  --shadow-sheet: -1.5rem 0 4rem rgb(18 18 18 / 0.25);
+  --shadow-option: 0 0.75rem 1.5rem -0.75rem rgb(20 20 20 / 0.3);
+
+  /* ── Motion ─────────────────────────────────────────────── */
+  --dur-quick: 180ms;
+  --dur-step: 320ms;
+  --dur-enter: 900ms;
+  --dur-photo: 1100ms;
+  --dur-glide: 1400ms;
+  --dur-load: 900ms;         /* the line pulled under a heading's words */
+  --dur-draw: 2600ms;        /* a continuous line drawn from start to end */
+  --dur-sheet: 420ms;
+  --stagger: 90ms;
+  --dur-shimmer: 1600ms;
+  --dur-spin: 900ms;
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  /* A dog sitting: quick down, a little settle. */
+  --ease-spring: cubic-bezier(0.3, 1.18, 0.5, 1);
+  --ease-stretch: var(--ease-spring);
+  --glide-from: -9%;
+  --rise: 1.25rem;
+  --slide: -1.75rem;
+  --settle-scale: 1.03;
+  --hover-scale: 1.02;
+
+  /* ── Layers ─────────────────────────────────────────────── */
+  --layer-sticky: 5;
+  --layer-banner: 10;
+  --layer-header: 8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-quick: 1ms;
+    --dur-step: 1ms;
+    --dur-enter: 1ms;
+    --dur-photo: 1ms;
+    --dur-glide: 1ms;
+    --dur-load: 1ms;
+    --dur-draw: 1ms;
+    --dur-sheet: 1ms;
+    --stagger: 0ms;
+    --rise: 0px;
+    --slide: 0px;
+    --glide-from: 0%;
+    --settle-scale: 1;
+    --hover-scale: 1;
+    --weight-load-from: var(--weight-squeeze);
+  }
+}
