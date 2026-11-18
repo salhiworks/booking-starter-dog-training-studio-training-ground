@@ -2097,6 +2097,14 @@ html.js-reveal .site-footer__mark:not(.is-in) .site-footer__cone {
   }
 }
 
+/* Small, short phones: today's open status (shown in Visit too) would wrap the kicker to a third line
+   and push the main button below the first screen when it reads "Opens Thursday at 11:00 AM". */
+@media (max-width: 379.98px) and (max-height: 700px) {
+  .hero__open {
+    display: none;
+  }
+}
+
 @media (min-width: 360px) and (max-width: 759.98px) {
   .board__answers {
     grid-template-columns: repeat(2, minmax(0, 1fr));
