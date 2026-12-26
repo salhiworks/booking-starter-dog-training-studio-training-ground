@@ -41,9 +41,9 @@ export const siteContent = defineSiteContent({
           type: 'text',
           id: 'brand.wordmark',
           label: 'Name mark',
-          help: 'The name in the header and, very large, in the footer. Set in capitals. One or two short words read best.',
+          help: 'The name in the header and, very large, in the footer. Set in capitals. Up to 40 characters, so your full name fits.',
           default: 'Clear Cue',
-          maxLength: 20,
+          maxLength: 40,
           required: true,
         },
         {
